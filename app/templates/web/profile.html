@@ -1,0 +1,158 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>My Profile | InstaSecure AI</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="stylesheet" href="{% static 'web/css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'web/style.css' %}">
+    <link rel="stylesheet" href="{% static 'web/css/custom.css' %}">
+</head>
+
+<body class="host_version">
+
+<header class="top-navbar">
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/index/">
+                <h2 style="color:#fff;font-weight:bold;">InstaSecure AI</h2>
+            </a>
+            <div class="collapse navbar-collapse">
+                <ul class="navbar-nav ml-auto">
+                    <li class="nav-item"><a class="nav-link" href="/index/">Home</a></li>
+                    <li class="nav-item active"><a class="nav-link" href="/profile/">Profile</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/">Logout</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<div class="all-title-box">
+    <div class="container text-center">
+        <h1>My Prediction Analytics</h1>
+        <p>Logged in as <strong>{{ request.user.username }}</strong></p>
+    </div>
+</div>
+
+<div class="section wb">
+    <div class="container">
+
+        <div class="row mb-4 text-center">
+            <div class="col-md-4">
+                <div class="card p-3 shadow">
+                    <h4>Total Predictions</h4>
+                    <h2>{{ history|length }}</h2>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card p-3 shadow text-success">
+                    <h4>Real Accounts</h4>
+                    <h2>{{ real_count }}</h2>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card p-3 shadow text-danger">
+                    <h4>Fake Accounts</h4>
+                    <h2>{{ fake_count }}</h2>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="row mb-5">
+            <div class="col-md-6 offset-md-3">
+                <div class="card shadow p-3">
+                    <h4 class="text-center mb-3">Prediction Distribution</h4>
+                    <canvas id="predictionPie"></canvas>
+                </div>
+            </div>
+        </div>
+
+        
+
+        <div class="table-responsive shadow">
+            <table class="table table-bordered table-hover">
+                <thead class="thead-dark">
+                    <tr>
+                        <th>#</th>
+                        <th>Username</th>
+                        <th>Prediction</th>
+                        <th>Fake %</th>
+                        <th>Real %</th>
+                        <th>Followers</th>
+                        <th>Following</th>
+                        <th>Account Age (days)</th>
+                        <th>Date</th>
+                        <th>Reason</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for h in history %}
+                    <tr>
+                        <td>{{ forloop.counter }}</td>
+                        <td>{{ h.username }}</td>
+                        <td>
+                            <span class="badge {% if h.prediction == 'REAL' %}badge-success{% else %}badge-danger{% endif %}">
+                                {{ h.prediction }}
+                            </span>
+                        </td>
+                        <td>{{ h.fake_confidence }}%</td>
+                        <td>{{ h.real_confidence }}%</td>
+                        <td>{{ h.followers_count }}</td>
+                        <td>{{ h.following_count }}</td>
+                        <td>{{ h.account_age_days }}</td>
+                        <td>{{ h.created_at|date:"d M Y" }}</td>
+                        <td>{{ h.reason_text }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="9" class="text-center">No prediction history found</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<footer class="footer text-center">
+    <p>© 2025 InstaSecure AI — All Rights Reserved</p>
+</footer>
+
+<script src="{% static 'web/js/all.js' %}"></script>
+<script src="{% static 'web/js/custom.js' %}"></script>
+
+</body>
+</html>
+<script>
+const realCount = {{ real_count }};
+const fakeCount = {{ fake_count }};
+
+const ctx = document.getElementById('predictionPie').getContext('2d');
+
+new Chart(ctx, {
+    type: 'pie',
+    data: {
+        labels: ['Real Accounts', 'Fake Accounts'],
+        datasets: [{
+            data: [realCount, fakeCount],
+            backgroundColor: ['#28a745', '#dc3545']
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: {
+                position: 'bottom'
+            }
+        }
+    }
+});
+</script>

@@ -1,0 +1,229 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard | InstaSecure AI</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="stylesheet" href="{% static 'web/css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'web/style.css' %}">
+    <link rel="stylesheet" href="{% static 'web/css/custom.css' %}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        .card-metric {
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+            text-align: center;
+            padding: 20px;
+        }
+        .metric-value {
+            font-size: 32px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body class="host_version">
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <a class="navbar-brand" href="/admin/dashboard/">InstaSecure AI</a>
+    <div class="ml-auto">
+        <span class="text-white mr-3">Admin</span>
+        <a href="/" class="btn btn-outline-light btn-sm">Logout</a>
+    </div>
+</nav>
+
+<!-- TITLE -->
+<div class="all-title-box">
+    <div class="container text-center">
+        <h1>Admin Dashboard</h1>
+        <p>System-wide analytics & monitoring</p>
+    </div>
+</div>
+
+<!-- DASHBOARD -->
+<div class="section wb">
+    <div class="container">
+
+        <!-- METRICS -->
+        <div class="row mb-4">
+            <div class="col-md-3">
+                <div class="card-metric bg-light">
+                    <h5>Total Users</h5>
+                    <div class="metric-value">{{ total_users }}</div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card-metric bg-light">
+                    <h5>Total Predictions</h5>
+                    <div class="metric-value">{{ total_predictions }}</div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card-metric bg-success text-white">
+                    <h5>Real Accounts</h5>
+                    <div class="metric-value">{{ real_count }}</div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card-metric bg-danger text-white">
+                    <h5>Fake Accounts</h5>
+                    <div class="metric-value">{{ fake_count }}</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PIE CHART -->
+        <div class="row mb-5">
+            <div class="col-md-6">
+                <div class="card p-4 shadow">
+                    <h4 class="text-center mb-3">Prediction Distribution</h4>
+                    <canvas id="predictionPie"></canvas>
+                </div>
+            </div>
+
+            <!-- LINE CHART -->
+            <div class="col-md-6">
+                <div class="card p-4 shadow">
+                    <h4 class="text-center mb-3">Predictions (Last 7 Days)</h4>
+                    <canvas id="trendChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- RISK INDICATORS -->
+        <div class="row mb-5 text-center">
+            <div class="col-md-6">
+                <div class="card p-4 shadow">
+                    <h5>Fake Accounts without Profile Picture</h5>
+                    <h2 class="text-danger">{{ fake_no_dp }}</h2>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card p-4 shadow">
+                    <h5>Fake New Accounts (&lt; 30 days)</h5>
+                    <h2 class="text-danger">{{ fake_new_accounts }}</h2>
+                </div>
+            </div>
+        </div>
+
+        <!-- TOP USERS -->
+        <div class="row mb-5">
+            <div class="col-md-12">
+                <h4 class="mb-3">Top Active Users</h4>
+                <div class="table-responsive shadow">
+                    <table class="table table-bordered">
+                        <thead class="thead-dark">
+                            <tr>
+                                <th>User</th>
+                                <th>Total Predictions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for u in top_users %}
+                            <tr>
+                                <td>{{ u.ph_created_by }}</td>
+                                <td>{{ u.total }}</td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="2" class="text-center">No data</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- RECENT PREDICTIONS -->
+        <div class="row">
+            <div class="col-md-12">
+                <h4 class="mb-3">Recent Predictions</h4>
+                <div class="table-responsive shadow">
+                    <table class="table table-bordered table-hover">
+                        <thead class="thead-dark">
+                            <tr>
+                                <th>#</th>
+                                <th>Username</th>
+                                <th>Prediction</th>
+                                <th>Fake %</th>
+                                <th>Real %</th>
+                                <th>Followers</th>
+                                <th>Following</th>
+                                <th>Date</th>
+                                <th>Reason</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for r in recent_predictions %}
+                            <tr>
+                                <td>{{ forloop.counter }}</td>
+                                <td>{{ r.username }}</td>
+                                <td>
+                                    <span class="badge {% if r.prediction == 'REAL' %}badge-success{% else %}badge-danger{% endif %}">
+                                        {{ r.prediction }}
+                                    </span>
+                                </td>
+                                <td>{{ r.fake_confidence }}%</td>
+                                <td>{{ r.real_confidence }}%</td>
+                                <td>{{ r.followers_count }}</td>
+                                <td>{{ r.following_count }}</td>
+                                <td>{{ r.created_at|date:"d M Y" }}</td>
+                                <td>{{ r.reason_text }}</td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="8" class="text-center">No prediction data available</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer text-center bg-dark text-white p-3">
+    <p class="mb-0">© 2025 InstaSecure AI — Admin Panel</p>
+</footer>
+
+<!-- CHARTS -->
+<script>
+new Chart(document.getElementById("predictionPie"), {
+    type: "pie",
+    data: {
+        labels: ["Real Accounts", "Fake Accounts"],
+        datasets: [{
+            data: [{{ real_count }}, {{ fake_count }}],
+            backgroundColor: ["#28a745", "#dc3545"]
+        }]
+    },
+    options: { plugins: { legend: { position: "bottom" } } }
+});
+
+new Chart(document.getElementById("trendChart"), {
+    type: "bar",
+    data: {
+        labels: [{% for d in last_7_days %}"{{ d.day }}",{% endfor %}],
+        datasets: [{
+            label: "Predictions",
+            data: [{% for d in last_7_days %}{{ d.count }},{% endfor %}],
+            borderColor: "#007bff",
+            fill: false
+        }]
+    }
+});
+</script>
+
+<script src="{% static 'web/js/all.js' %}"></script>
+<script src="{% static 'web/js/custom.js' %}"></script>
+
+</body>
+</html>

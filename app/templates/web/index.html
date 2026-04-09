@@ -1,0 +1,762 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+    <!-- Basic -->
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">   
+   
+    <!-- Mobile Metas -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+ 
+     <!-- Site Metas -->
+    <title>InstaSecure AI</title>  
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+    <meta name="author" content="">
+
+    <!-- Site Icons -->
+    <link rel="shortcut icon" href="/static/web/images/favicon.ico" type="image/x-icon" />
+    <link rel="apple-touch-icon" href="/static/web/images/apple-touch-icon.png">
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="/static/web/css/bootstrap.min.css">
+    <!-- Site CSS -->
+    <link rel="stylesheet" href="/static/web/style.css">
+    <!-- ALL VERSION CSS -->
+    <link rel="stylesheet" href="/static/web/css/versions.css">
+    <!-- Responsive CSS -->
+    <link rel="stylesheet" href="/static/web/css/responsive.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/static/web/css/custom.css">
+
+    <!-- Modernizer for Portfolio -->
+    <script src="/static/web/js/modernizer.js"></script>
+   
+
+</head>
+<body class="host_version"> 
+
+    <!-- LOADER -->
+	<div id="preloader">
+		<div class="loader-container">
+			<div class="progress-br float shadow">
+				<div class="progress__item"></div>
+			</div>
+		</div>
+	</div>
+	<!-- END LOADER -->	
+
+	
+	<!-- Start header -->
+	<header class="top-navbar">
+		<nav class="navbar navbar-expand-lg navbar-light bg-light">
+			<div class="container-fluid">
+				<a class="navbar-brand" href="/index/">
+                    <h2 style="font-size: 30px; font-weight: bold; color: #ffffff;">InstaSecure AI</h2>
+				</a>
+				<button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbars-host" aria-controls="navbars-rs-food" aria-expanded="false" aria-label="Toggle navigation">
+					<span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+				</button>
+				<div class="collapse navbar-collapse" id="navbars-host">
+					<ul class="navbar-nav ml-auto">
+						<li class="nav-item active"><a class="nav-link" href="/index/">Home</a></li>
+						<li class="nav-item"><a class="nav-link" href="/about/">About Us</a></li>
+						<li class="nav-item"><a class="nav-link" href="/contact/">Contact</a></li>
+                        <li class="nav-item active"><a class="nav-link" href="/profile/">Profile</a></li>
+					</ul>
+					<ul class="nav navbar-nav navbar-right">
+                     <li><a class="hover-btn-new log orange" href="/"><span>Logout</span></a></li>
+
+                    </ul>
+				</div>
+			</div>
+		</nav>
+	</header>
+	<!-- End header -->
+	
+	<div id="carouselExampleControls" class="carousel slide bs-slider box-slider" data-ride="carousel" data-pause="hover" data-interval="false" >
+		<!-- Indicators -->
+		<ol class="carousel-indicators">
+			<li data-target="#carouselExampleControls" data-slide-to="0" class="active"></li>
+			<li data-target="#carouselExampleControls" data-slide-to="1"></li>
+			<li data-target="#carouselExampleControls" data-slide-to="2"></li>
+		</ol>
+		<div class="carousel-inner" role="listbox">
+			<div class="carousel-item active">
+				<div id="home" class="first-section" style="background-image:url('/static/web/images/slider-01.jpg');">
+					<div class="dtab">
+						<div class="container">
+							<div class="row">
+								<div class="col-md-12 col-sm-12 text-right">
+									<div class="big-tagline">
+										<h2><strong>Trust your followers </strong> not the fakes</h2>
+									
+									</div>
+								</div>
+							</div>         
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="carousel-item">
+				<div id="home" class="first-section" style="background-image:url('/static/web/images/slider-02.jpg');">
+					<div class="dtab">
+						<div class="container">
+							<div class="row">
+								<div class="col-md-12 col-sm-12 text-left">
+									<div class="big-tagline">
+										<h2 data-animation="animated zoomInRight">AI that protects <strong>your Instagram</strong></h2>
+									
+									</div>
+								</div>
+							</div>         
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="carousel-item">
+				<div id="home" class="first-section" style="background-image:url('/static/web/images/slider-03.jpg');">
+					<div class="dtab">
+						<div class="container">
+							<div class="row">
+								<div class="col-md-12 col-sm-12 text-center">
+									<div class="big-tagline">
+										<h2 data-animation="animated zoomInRight"><strong>Stop fake profiles</strong> start real connections</h2>
+									</div>
+								</div>
+							</div>          
+						</div>
+					</div>
+				</div>
+			</div>
+			<!-- Left Control -->
+			<a class="new-effect carousel-control-prev" href="#carouselExampleControls" role="button" data-slide="prev">
+				<span class="fa fa-angle-left" aria-hidden="true"></span>
+				<span class="sr-only">Previous</span>
+			</a>
+
+			<!-- Right Control -->
+			<a class="new-effect carousel-control-next" href="#carouselExampleControls" role="button" data-slide="next">
+				<span class="fa fa-angle-right" aria-hidden="true"></span>
+				<span class="sr-only">Next</span>
+			</a>
+		</div>
+	</div>
+
+<section style="max-width:760px; margin:20px auto; background:#fff; padding:20px; border-radius:8px; box-shadow:0 6px 18px rgba(0,0,0,0.06);">
+  <h3>Instasecure — Predict (real / fake)</h3>
+
+  <form id="predictForm" style="display:flex; flex-direction:column; gap:10px;">
+    {% csrf_token %}
+
+    <!-- username -->
+    <div>
+      <label>Username</label>
+      <input id="username" name="username" type="text"
+             style="width:100%; padding:8px; border-radius:6px; border:1px solid #ccc;">
+    </div>
+
+    <!-- bio_text -->
+    <div>
+      <label>Bio Text</label>
+      <input id="bio_text" name="bio_text" type="text"
+             style="width:100%; padding:8px; border-radius:6px; border:1px solid #ccc;">
+    </div>
+
+    <!-- bio_length + has_bio -->
+    <div style="display:flex; gap:8px;">
+      <div style="flex:1">
+        <label>Bio Length</label>
+        <input id="bio_length" name="bio_length" type="number"
+               style="width:100%; padding:8px; border-radius:6px; border:1px solid #ccc;">
+      </div>
+
+      <div style="flex:1">
+        <label>Has Bio</label>
+        <select id="has_bio" name="has_bio"
+                style="width:100%; padding:8px; border-radius:6px; border:1px solid #ccc;">
+          <option value="1">Yes</option>
+          <option value="0">No</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- posts_count + posts_per_week -->
+    <div style="display:flex; gap:8px;">
+      <div style="flex:1">
+        <label>Posts Count</label>
+        <input id="posts_count" name="posts_count" type="number"
+               style="width:100%; padding:8px; border-radius:6px; border:1px solid #ccc;">
+      </div>
+
+      <div style="flex:1">
+        <label>Posts Per Week</label>
+        <input id="posts_per_week" name="posts_per_week" type="number"
+               style="width:100%; padding:8px; border-radius:6px; border:1px solid #ccc;">
+      </div>
+    </div>
+
+    <!-- followers_count + following_count -->
+    <div style="display:flex; gap:8px;">
+      <div style="flex:1">
+        <label>Followers Count</label>
+        <input id="followers_count" name="followers_count" type="number"
+               style="width:100%; padding:8px; border-radius:6px; border:1px solid #ccc;">
+      </div>
+
+      <div style="flex:1">
+        <label>Following Count</label>
+        <input id="following_count" name="following_count" type="number"
+               style="width:100%; padding:8px; border-radius:6px; border:1px solid #ccc;">
+      </div>
+    </div>
+
+    <!-- ratio + keywords score -->
+    <div style="display:flex; gap:8px;">
+      <div style="flex:1">
+        <label>Followers/Following Ratio</label>
+        <input id="followers_following_ratio" name="followers_following_ratio" type="number" step="0.01"
+               style="width:100%; padding:8px; border-radius:6px; border:1px solid #ccc;">
+      </div>
+
+      <div style="flex:1">
+        <label>Bio Keywords Score</label>
+        <input id="bio_keywords_score" name="bio_keywords_score" type="number" step="0.01"
+               style="width:100%; padding:8px; border-radius:6px; border:1px solid #ccc;">
+      </div>
+    </div>
+
+    <!-- account_age_days + has_profile_picture -->
+    <div style="display:flex; gap:8px;">
+      <div style="flex:1">
+        <label>Account Age (days)</label>
+        <input id="account_age_days" name="account_age_days" type="number"
+               style="width:100%; padding:8px; border-radius:6px; border:1px solid #ccc;">
+      </div>
+
+      <div style="flex:1">
+        <label>Has Profile Picture</label>
+        <select id="has_profile_picture" name="has_profile_picture"
+                style="width:100%; padding:8px; border-radius:6px; border:1px solid #ccc;">
+          <option value="1">Yes</option>
+          <option value="0">No</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- is_private + username_suspicious -->
+    <div style="display:flex; gap:8px;">
+      <div style="flex:1">
+        <label>Is Private</label>
+        <select id="is_private" name="is_private"
+                style="width:100%; padding:8px; border-radius:6px; border:1px solid #ccc;">
+          <option value="1">Yes</option>
+          <option value="0">No</option>
+        </select>
+      </div>
+
+      <div style="flex:1">
+        <label>Username Suspicious</label>
+        <select id="username_suspicious" name="username_suspicious"
+                style="width:100%; padding:8px; border-radius:6px; border:1px solid #ccc;">
+          <option value="1">Yes</option>
+          <option value="0">No</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Predict Button -->
+    <div style="margin-top:20px; display:flex; flex-direction:column; align-items:center; gap:12px;">
+
+    <button id="btn_submit"
+            class="hover-btn-new orange"
+            type="button"
+            style="background-color:#333333; color:white;">
+        Predict
+    </button>
+
+    <div id="result" style="font-weight:700; font-size:18px;">—</div>
+
+    <div id="confidence" style="font-size:14px;"></div>
+
+    <ul id="reasons" style="margin:0; padding-right:40px; text-align:left;"></ul>
+
+</div>
+
+<hr>
+
+<div>
+  <label><strong>Upload CSV File</strong></label>
+  <input type="file" id="csv_file" name="csv_file" accept=".csv"
+         style="width:100%; padding:8px; border-radius:6px; border:1px solid #ccc;">
+</div>
+
+<button id="btn_csv"
+        class="hover-btn-new orange"
+        type="button"
+        style="background-color:#0a58ca; color:white;">
+    Upload CSV & Predict
+</button>
+
+<div id="csv_result" style="margin-top:15px;"></div>
+
+  </form>
+</section>
+
+
+         <!-- About us -->
+	
+    <div id="overviews1" class="section wb">
+        <div class="container">
+            <div class="section-title row text-center">
+                <div class="col-md-8 offset-md-2">
+                    <h3>About</h3>
+                    <p class="lead">InstaSecure AI – AI-powered Fake Profile Detection for Instagram Accounts</p>
+                </div>
+            </div>
+        
+            <div class="row align-items-center">
+                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12">
+                    <div class="message-box">
+                        <p>At InstaSecure AI, we are committed to making social media a safer and more trustworthy space. With the rise of fake profiles, scams, impersonation, and harassment on Instagram, millions of users face serious risks every day. Our mission is to protect users by providing an intelligent and automated solution for identifying and reporting fake accounts.</p>
+
+                        <p>Powered by advanced machine learning, behavioral analysis, and digital footprint verification, InstaSecure AI evaluates Instagram profiles in real time. Our system detects suspicious patterns such as bot-like activity, stolen content, abnormal engagement rates, identity misuse, and other malicious indicators. </p>
+
+                          <p>We believe that online safety is a right, not a privilege. Whether you are an influencer, brand, business, or everyday user, InstaSecure AI offers a trusted security layer for your Instagram presence. With accuracy, privacy, and transparency at the core of our innovation, we work tirelessly to help users navigate social media without fear.</p>
+                  
+                    </div>
+                </div>
+				
+				<div class="col-xl-6 col-lg-6 col-md-12 col-sm-12">
+                    <div class="post-media wow fadeIn">
+                        <img src="/static/web/images/about_02.jpg" alt="" class="img-fluid img-rounded">
+                    </div>
+                </div>
+			</div>
+			<div class="row align-items-center">
+				<div class="col-xl-6 col-lg-6 col-md-12 col-sm-12">
+                    <div class="post-media wow fadeIn">
+                        <img src="/static/web/images/about_03.jpg" alt="" class="img-fluid img-rounded">
+                    </div>
+                </div>
+				
+				<div class="col-xl-6 col-lg-6 col-md-12 col-sm-12">
+                    <div class="message-box">
+                        <p>Welcome to InstaSecure AI — your smart companion for staying safe on Instagram! Today, fake accounts are everywhere. They spam, scam, steal identities, and ruin digital experiences. So we decided to build something that fights back.</p>
+
+                        <p> InstaSecure AI uses cutting-edge artificial intelligence to scan Instagram profiles and spot the warning signs of a fake account. From weird follower activity to copied posts and bot-like behavior, our system knows what to look for — and alerts you instantly.</p>
+
+                         <p>We’re a passionate team of tech enthusiasts who love social media and believe it should be safe for everyone. Whether you’re a creator, business, or casual user, InstaSecure AI helps you connect confidently knowing that your digital space is protected.</p>
+
+                        <a href="/about/" class="hover-btn-new orange"><span>Learn More</span></a>
+                    </div>
+                </div>
+				
+            </div>
+        </div>
+    </div>
+    <!-- end section -->
+
+   
+   <!-- service section -->
+    <div id="overviews" class="section wb">
+        <div class="container">
+            <div class="section-title row text-center">
+              <div class="col-md-8 offset-md-2">
+                    <h3>Services</h3>
+                    <p class="lead">InstaSecure AI – AI-powered Fake Profile Detection for Instagram Accounts</p>
+                </div>
+            </div>
+		
+
+            <hr class="invis"> 
+
+            <div class="row"> 
+                <div class="col-lg-4 col-md-6 col-12">
+                    <div class="course-item">
+						<div class="image-blog">
+							<img src="/static/web/images/blog_1.jpg" alt="" class="img-fluid" style="height: 350px;">
+						</div>
+						<div class="course-br">
+							<div class="course-title">
+								<h2><a href="#" title="">Fake Account Scanner</a></h2>
+							</div>
+							<div class="course-desc">
+								<p>Uses AI to scan any Instagram profile and detect red flags such as stolen photos, sudden follower spikes, and incomplete identity details. </p>
+							</div>
+						</div>
+					</div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 col-12">
+                    <div class="course-item">
+						<div class="image-blog">
+							<img src="/static/web/images/blog_2.jpg" alt="" class="img-fluid" style="height: 350px;">
+						</div>
+						<div class="course-br">
+							<div class="course-title">
+								<h2><a href="#" title="">Follower Quality Analysis</a></h2>
+							</div>
+							<div class="blog-desc">
+								<p>Evaluates an account’s followers to identify bots, inactive users, and mass-generated fake profiles.</p>
+							</div>
+						</div>
+					</div>
+                </div>
+				
+				<div class="col-lg-4 col-md-6 col-12">
+                    <div class="course-item">
+						<div class="image-blog">
+							<img src="/static/web/images/blog_3.jpg" alt="" class="img-fluid" style="height: 350px;">
+						</div>
+						<div class="course-br">
+							<div class="course-title">
+								<h2><a href="#" title="">Engagement Authenticity Check</a></h2>
+							</div>
+							<div class="course-desc">
+								<p>Analyzes likes, comments, and interaction patterns to detect engagement fraud or purchased activity.</p>
+							</div>
+						</div>
+					</div>
+                </div>
+            </div>		
+			
+			<hr class="hr3"> 
+			
+            <div class="row"> 
+				<div class="col-lg-4 col-md-6 col-12">
+                   <div class="course-item">
+						<div class="image-blog">
+							<img src="/static/web/images/blog_4.jpg" alt="" class="img-fluid" style="height: 350px;">
+						</div>
+						<div class="course-br">
+							<div class="course-title">
+								<h2><a href="#" title="">Profile Reputation Score</a></h2>
+							</div>
+							<div class="course-desc">
+								<p>Generates a trust score (0–100) based on authenticity indicators, helping users understand how real or risky a profile is.</p>
+							</div>
+						</div>
+					</div>
+                </div>
+				
+                <div class="col-lg-4 col-md-6 col-12">
+                    <div class="course-item">
+						<div class="image-blog">
+							<img src="/static/web/images/blog_5.jpg" alt="" class="img-fluid" style="height: 350px;">
+						</div>		
+						<div class="course-br">
+							<div class="course-title">
+								<h2><a href="#" title="">Fake DM/Scam Detection</a></h2>
+							</div>
+							<div class="course-desc">
+								<p>Inspects incoming messages to identify phishing attempts, romance scams, impersonation attempts, or malicious links.</p>
+							</div>
+						</div>
+					</div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 col-12">
+                    <div class="course-item">
+						<div class="image-blog">
+							<img src="/static/web/images/blog_6.jpg" alt="" class="img-fluid" style="height: 350px;">
+						</div>
+						<div class="course-br">
+							<div class="course-title">
+								<h2><a href="#" title="">Real-Time Monitoring & Alerts</a></h2>
+							</div>
+							<div class="course-desc">
+								<p>Continuously monitors selected accounts and alerts users if suspicious behavior or fake interaction patterns appear.</p>
+							</div>	
+						</div>
+					</div>
+                </div>
+            </div>
+        </div>
+    </div>
+	<!-- end section -->
+
+
+
+    <!-- contect us -->
+	
+    <div id="contact" class="section wb">
+        <div class="container">
+            <div class="section-title text-center">
+                <h3>Need Help? Contact Us</h3>
+                <p class="lead">We're here to help — reach out to us anytime and our team will get back to you quickly</p>
+            </div><!-- end title -->
+
+            <div class="row">
+                <div class="col-xl-12 col-md-12 col-sm-12">
+                        <div class="map-box">
+                            <iframe 
+                                class="small-map"
+                                src="https://www.google.com/maps/embed?pb=!1m16!1m12!1m3!1d3826.746393033746!2d74.60816312510423!3d16.43770152946838!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!2m1!1skle%20chikodi!5e0!3m2!1sen!2sin!4v1764745575323!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+                                width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy">
+                            </iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+    </div>
+    <!-- end section -->
+
+
+
+	<!-- footer section -->
+
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 col-md-4 col-xs-12">
+                    <div class="widget clearfix">
+                        <div class="widget-title">
+                            <h3>About US</h3>
+                        </div>
+                        <p>At InstaSecure AI, we are committed to making social media a safer and more trustworthy space. With the rise of fake profiles, scams, impersonation, and harassment on Instagram, millions of users face serious risks every day. Our mission is to protect users by providing an intelligent and automated solution for identifying and reporting fake accounts.</p>   
+						<div class="footer-right">
+							<ul class="footer-links-soi">
+								<li><a href="#"><i class="fa fa-facebook"></i></a></li>
+								<li><a href="#"><i class="fa fa-github"></i></a></li>
+								<li><a href="#"><i class="fa fa-twitter"></i></a></li>
+								<li><a href="#"><i class="fa fa-pinterest"></i></a></li>
+							</ul>
+						</div>						
+                    </div>
+                </div>
+
+				<div class="col-lg-4 col-md-4 col-xs-12">
+                    <div class="widget clearfix">
+                        <div class="widget-title">
+                            <h3>Information Link</h3>
+                        </div>
+                        <ul class="footer-links">
+                            <li><a href="/index/">Home</a></li>
+                            <li><a href="/about/">About Us</a></li>
+                            <li><a href="#overviews">Service</a></li>
+							<li><a href="/contact/">Contact</a></li>
+                        </ul>
+                    </div>
+                </div>
+				
+                <div class="col-lg-4 col-md-4 col-xs-12">
+                    <div class="widget clearfix">
+                        <div class="widget-title">
+                            <h3>Contact Details</h3>
+                        </div>
+
+                        <ul class="footer-links">
+                            <li><a href="mailto:#">InstaSecureAI.com</a></li>
+                            <li><a href="#">www.InstaSecureAI.com</a></li>
+                            <li>KLE College Chikodi</li>
+                            <li>+0123 4567 89</li>
+                        </ul>
+                    </div>
+                </div>
+				
+            </div>
+        </div>
+    </footer>
+    <!-- end footer -->
+
+    <div class="copyrights">
+        <div class="container">
+            <div class="footer-distributed">
+                <div class="footer-center">                   
+                    <p class="footer-company-name">All Rights Reserved. &copy; 2025</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- end copyrights -->
+
+    <a href="#" id="scroll-to-top" class="dmtop global-radius"><i class="fa fa-angle-up"></i></a>
+
+    <!-- ALL JS FILES -->
+    <script src="/static/web/js/all.js"></script>
+    <!-- ALL PLUGINS -->
+    <script src="/static/web/js/custom.js"></script>
+	<script src="/static/web/js/timeline.min.js"></script>
+	<script>
+  // timeline init (if required)
+  if (typeof timeline === 'function') {
+    try {
+      timeline(document.querySelectorAll('.timeline'), {
+        forceVerticalMode: 700,
+        mode: 'horizontal',
+        verticalStartPosition: 'left',
+        visibleItems: 4
+      });
+    } catch (e) { console.warn(e); }
+  }
+
+  $(document).ready(function(){
+
+    $("#btn_submit").click(function (e) {
+
+        if ($("#username").val().trim().length < 1) {
+            alert("Please enter username");
+            $("#username").focus();
+            return false;
+        }
+
+        const numericFields = ["bio_length","posts_count","followers_count","following_count","account_age_days"];
+        for (let i = 0; i < numericFields.length; i++) {
+            const v = $("#" + numericFields[i]).val();
+            if (v === "" || isNaN(v)) {
+                alert("Please enter a numeric value for " + numericFields[i]);
+                $("#" + numericFields[i]).focus();
+                return false;
+            }
+        }
+
+        let formData = new FormData();
+        $("#predictForm").find("input, textarea, select").each(function () {
+            const name = $(this).attr("name");
+            if (!name) return;
+            let val = $(this).val();
+            if ($(this).attr("type") === "number" && (val === "" || val === null)) {
+                val = "0";
+            }
+            formData.append(name, val);
+        });
+
+        $.ajax({
+            beforeSend: function () {
+                $("#btn_submit").attr("disabled", true).text("Predicting...");
+                $("#result").text("...");
+                $("#confidence").text("");
+                $("#reasons").html("");
+            },
+            url: "/start_predict/",
+            type: "POST",
+            data: formData,
+            processData: false,
+            contentType: false,
+            success: function (resp) {
+
+                if (!resp || !resp.prediction) {
+                    $("#result").text("unexpected response").css("color", "orange");
+                    return;
+                }
+
+                $("#result").text(resp.prediction)
+                    .css("color", resp.prediction === "REAL" ? "green" : "crimson");
+
+                if (resp.confidence) {
+                    $("#confidence").text(
+                        "Fake: " + resp.confidence.fake + " | Real: " + resp.confidence.real
+                    );
+                }
+
+                showReasons();
+            },
+            complete: function () {
+                $("#btn_submit").attr("disabled", false).text("Predict");
+            }
+        });
+
+    });
+  });
+
+  function showReasons() {
+
+    let reasons = [];
+
+    if ($("#has_profile_picture").val() == "0") {
+        reasons.push("No profile picture");
+    }
+
+    let followers = parseFloat($("#followers_count").val());
+    let following = parseFloat($("#following_count").val());
+
+    if (following > 0 && followers / following < 0.3) {
+        reasons.push("Followers/Following ratio suspicious");
+    }
+
+    if (parseFloat($("#posts_count").val()) < 5) {
+        reasons.push("Very low number of posts");
+    }
+
+    if ($("#has_bio").val() == "0" || $("#bio_length").val() < 10) {
+        reasons.push("Bio missing or incomplete");
+    }
+
+    if (parseFloat($("#account_age_days").val()) < 30) {
+        reasons.push("Account recently created");
+    }
+
+    if (reasons.length === 0) {
+        reasons.push("Profile behavior looks normal");
+    }
+
+    reasons.forEach(r => {
+        $("#reasons").append("<li>" + r + "</li>");
+    });
+}
+
+$("#btn_csv").click(function () {
+
+    let fileInput = $("#csv_file")[0];
+    if (fileInput.files.length === 0) {
+        alert("Please upload a CSV file");
+        return;
+    }
+
+    let formData = new FormData();
+    formData.append("csv_file", fileInput.files[0]);
+    formData.append(
+        "csrfmiddlewaretoken",
+        $("input[name=csrfmiddlewaretoken]").val()
+      );
+
+    $.ajax({
+        beforeSend: function () {
+            $("#btn_csv").attr("disabled", true).text("Processing...");
+            $("#csv_result").html("Processing CSV...");
+        },
+        url: "/start_predict_csv/",
+        type: "POST",
+        data: formData,
+        processData: false,
+        contentType: false,
+        success: function (resp) {
+
+            if (!resp || !resp.results) {
+                $("#csv_result").html("<span style='color:red'>Invalid response</span>");
+                return;
+            }
+
+            let html = "<h4>Prediction Results</h4>";
+            html += "<table border='1' cellpadding='6'><tr>";
+            html += "<th>Username</th><th>Prediction</th><th>Fake %</th><th>Real %</th><th>Reason</th></tr>";
+
+            resp.results.forEach(r => {
+                html += `<tr>
+                    <td>${r.username}</td>
+                    <td style="color:${r.prediction === 'REAL' ? 'green' : 'crimson'}">${r.prediction}</td>
+                    <td>${r.fake_confidence}</td>
+                    <td>${r.real_confidence}</td>
+                    <td>${r.reasons}</td>
+                </tr>`;
+            });
+
+
+            html += "</table>";
+            $("#csv_result").html(html);
+        },
+        complete: function () {
+            $("#btn_csv").attr("disabled", false).text("Upload CSV & Predict");
+        }
+    });
+});
+
+
+</script>
+
+</body>
+</html>
